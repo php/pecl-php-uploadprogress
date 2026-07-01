@@ -29,6 +29,16 @@
 #define TMPDIR "/tmp"
 #endif
 
+/* PHP 8.6 removed the legacy INI_STR()/INI_BOOL() macros in favour of
+ * zend_ini_string()/zend_ini_long(). Provide fallbacks so the extension
+ * keeps building on both older and newer PHP versions. */
+#ifndef INI_STR
+# define INI_STR(name)  ((char *) zend_ini_string((name), strlen(name), 0))
+#endif
+#ifndef INI_BOOL
+# define INI_BOOL(name) ((bool) zend_ini_long((name), strlen(name), 0))
+#endif
+
 /* {{{ argument information */
 #if PHP_VERSION_ID < 80000
 #include "uploadprogress_legacy_arginfo.h"
